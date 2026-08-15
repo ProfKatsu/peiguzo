@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Jornada do Diretor PEI: Missão Jorge Guzo 2026</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .pulse-slow { animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes bounce-short {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-bounce-short { animation: bounce-short 2s infinite; }
+    </style>
+</head>
+<body class="h-full bg-gradient-to-br from-indigo-900 via-slate-900 to-blue-950 text-slate-100 flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+    <header class="w-full bg-slate-900/80 backdrop-blur-md border-b border-indigo-500/20 py-4 px-6 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-md shadow-indigo-500/30">
+                    <i class="fa-solid fa-graduation-cap text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+                        Jornada PEI 2026 <span class="text-xs bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full border border-amber-500/35 font-medium">Inspirado em Jorge Guzo</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">Formação de Líderes e Gestores Escolares</p>
+                </div>
+            </div>
+            <div id="header-stats" class="hidden items-center gap-4">
+                <div class="text-right">
+                    <div id="stat-level-name" class="text-xs font-semibold text-indigo-300">Nível 1</div>
+                    <div class="text-sm font-bold text-white" id="stat-director-display">-</div>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-indigo-700/50 border-2 border-indigo-400 flex items-center justify-center font-bold text-indigo-200" id="stat-avatar-badge">
+                    👨‍🏫
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 flex flex-col justify-center items-center my-auto">
+        
+        <!-- SCREEN 1: WELCOME / SETUP -->
+        <div id="screen-welcome" class="w-full bg-slate-800/90 backdrop-blur-xl border border-indigo-500/30 rounded-2xl p-6 sm:p-10 shadow-2xl space-y-6">
+            <div class="text-center space-y-2">
+                <span class="bg-indigo-500/10 text-indigo-400 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-indigo-500/20">Edição Formação 2026</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">O Desafio do Gestor PEI</h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+                    Domine as premissas, os princípios e a gestão pedagógica inspirados nos encontros de Jorge Guzo. Responda com sabedoria, evolua sua liderança e transforme sua escola!
+                </p>
+            </div>
+
+            <div class="space-y-4 max-w-md mx-auto pt-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-1">Nome do(a) Diretor(a)</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fa-solid fa-user-tie"></i></span>
+                        <input type="text" id="input-name" placeholder="Ex: Prof(a). Carlos Silva" class="w-full pl-10 pr-4 py-3 bg-slate-900/70 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-1">Nome da Escola PEI</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400"><i class="fa-solid fa-school"></i></span>
+                        <input type="text" id="input-school" placeholder="Ex: EE Profª Maria Guimarães" class="w-full pl-10 pr-4 py-3 bg-slate-900/70 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-2">Escolha seu Avatar Inicial</label>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button type="button" onclick="selectAvatar('👨‍🏫')" class="avatar-btn p-3 rounded-xl border-2 border-indigo-500 bg-indigo-600/20 text-2xl flex flex-col items-center gap-1 transition-all hover:bg-indigo-600/40">
+                            <span>👨‍🏫</span>
+                            <span class="text-[10px] text-slate-300">Educador</span>
+                        </button>
+                        <button type="button" onclick="selectAvatar('👩‍💼')" class="avatar-btn p-3 rounded-xl border-2 border-slate-700 bg-slate-900/50 text-2xl flex flex-col items-center gap-1 transition-all hover:bg-indigo-600/40">
+                            <span>👩‍💼</span>
+                            <span class="text-[10px] text-slate-300">Gestora</span>
+                        </button>
+                        <button type="button" onclick="selectAvatar('⭐')" class="avatar-btn p-3 rounded-xl border-2 border-slate-700 bg-slate-900/50 text-2xl flex flex-col items-center gap-1 transition-all hover:bg-indigo-600/40">
+                            <span>⭐</span>
+                            <span class="text-[10px] text-slate-300">Visionário</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button onclick="startGame()" class="w-full mt-2 py-3.5 px-6 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold rounded-xl shadow-lg shadow-indigo-600/30 transition-all transform active:scale-95 flex items-center justify-center gap-2">
+                    <span>Iniciar Jornada PEI</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="screen-game" class="hidden w-full space-y-6">
+            <!-- Status & Evolution Bar -->
+            <div class="bg-slate-800/80 backdrop-blur-md border border-slate-700/80 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4 w-full sm:w-auto">
+                    <div id="game-avatar-box" class="w-14 h-14 rounded-2xl bg-indigo-600/30 border-2 border-indigo-400 flex items-center justify-center text-3xl shadow-inner animate-bounce-short">
+                        👨‍🏫
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="game-level-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-500 text-white">Nível 1</span>
+                            <span id="game-title-badge" class="text-xs text-indigo-300 font-semibold">Diretor Iniciante</span>
+                        </div>
+                        <h3 id="game-director-name" class="text-base font-bold text-white mt-0.5">Diretor(a)</h3>
+                        <p id="game-school-name" class="text-xs text-slate-400">Escola PEI</p>
+                    </div>
+                </div>
+
+                <div class="w-full sm:w-64 space-y-1.5">
+                    <div class="flex justify-between text-xs font-semibold">
+                        <span class="text-indigo-300">Evolução do Gestor</span>
+                        <span id="xp-text" class="text-white">0 / 100 XP</span>
+                    </div>
+                    <div class="w-full bg-slate-900 rounded-full h-3 p-0.5 border border-slate-700 overflow-hidden">
+                        <div id="xp-bar" class="bg-gradient-to-r from-indigo-500 to-emerald-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-slate-800/90 backdrop-blur-xl border border-indigo-500/30 rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-indigo-500/10 text-indigo-400 text-xs font-bold px-4 py-2 rounded-bl-xl border-l border-b border-indigo-500/20" id="question-counter">
+                    Questão 1 de 6
+                </div>
+
+                <div class="mb-6 pt-2">
+                    <span id="question-category" class="inline-block text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20 mb-3">Premissas do PEI</span>
+                    <h3 id="question-text" class="text-lg sm:text-xl font-bold text-white leading-snug">
+                        Carregando pergunta...
+                    </h3>
+                </div>
+
+                <div id="options-container" class="space-y-3">
+                    <!-- Options injected dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-feedback" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-4 text-center transform transition-all scale-100">
+                <div id="feedback-icon" class="w-16 h-16 rounded-full mx-auto flex items-center justify-center text-3xl shadow-md">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h4 id="feedback-title" class="text-xl font-bold text-white">Correto!</h4>
+                <p id="feedback-desc" class="text-sm text-slate-300 leading-relaxed">
+                    Explicação detalhada sobre o conceito de Jorge Guzo...
+                </p>
+                <button onclick="nextStep()" class="w-full py-3 px-6 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl shadow-lg transition-all">
+                    Continuar Jornada
+                </button>
+            </div>
+        </div>
+
+        <div id="screen-victory" class="hidden w-full bg-slate-800/95 backdrop-blur-xl border border-emerald-500/40 rounded-2xl p-6 sm:p-10 shadow-2xl text-center space-y-6">
+            <div class="w-20 h-20 bg-emerald-500/20 border-2 border-emerald-400 text-emerald-400 rounded-full flex items-center justify-center text-4xl mx-auto shadow-lg shadow-emerald-500/20 animate-bounce-short">
+                🏆
+            </div>
+            
+            <div class="space-y-2">
+                <span class="bg-emerald-500/10 text-emerald-300 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-emerald-500/20">Missão Cumprida com Excelência!</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Diretor(a) Master PEI 2026</h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto">
+                    Você concluiu a jornada formativa inspirada na metodologia de Jorge Guzo. Sua escola está pronta para alcançar patamares extraordinários de protagonismo e resultados!
+                </p>
+            </div>
+
+            <!-- Achievement Summary Card (Certificate Removed) -->
+            <div class="bg-slate-900/80 border border-indigo-500/30 rounded-xl p-6 max-w-md mx-auto text-left space-y-3 relative overflow-hidden shadow-inner">
+                <div class="absolute -right-6 -bottom-6 text-indigo-500/10 text-8xl font-black pointer-events-none">
+                    PEI
+                </div>
+                <div class="flex justify-between items-center text-xs text-indigo-400 font-semibold border-b border-slate-800 pb-2">
+                    <span>RESUMO DA FORMAÇÃO</span>
+                    <span>2026</span>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400">Diretor(a):</p>
+                    <p id="cert-name" class="text-base font-bold text-white">-</p>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400">Escola PEI:</p>
+                    <p id="cert-school" class="text-base font-bold text-indigo-300">-</p>
+                </div>
+                <div class="pt-2 border-t border-slate-800 flex justify-between items-center text-xs text-slate-400">
+                    <span>Desempenho: <strong class="text-emerald-400" id="final-score-text">-</strong></span>
+                    <span>Jorge Guzo Standards</span>
+                </div>
+            </div>
+
+            <div class="flex justify-center pt-2">
+                <button onclick="restartGame()" class="py-3 px-8 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl shadow-lg shadow-indigo-600/30 transition-all text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i> Jogar Novamente
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="w-full py-4 text-center text-xs text-slate-500 border-t border-slate-800/80">
+        Desenvolvido para Formação de Diretores PEI 2026 • Inspirado nas Práticas de Gestão de Jorge Guzo
+    </footer>
+
+    <script>
+        // Game State
+        let gameState = {
+            directorName: '',
+            schoolName: '',
+            avatar: '👨‍🏫',
+            score: 0,
+            xp: 0,
+            level: 1,
+            currentQuestionIndex: 0
+        };
+
+        // Levels config based on XP / Jorge Guzo framework
+        const levels = [
+            { level: 1, name: "Diretor Iniciante", xpRequired: 0, badge: "👨‍🏫" },
+            { level: 2, name: "Gestor de Premissas", xpRequired: 40, badge: "📋" },
+            { level: 3, name: "Liderança Protagonista", xpRequired: 80, badge: "⭐" },
+            { level: 4, name: "Diretor Master PEI", xpRequired: 120, badge: "👑" }
+        ];
+
+        // Questions inspired by Jorge Guzo's PEI formations (Premissas, Protagonismo, Pedagogia da Presença, etc.)
+        const questions = [
+            {
+                category: "Premissas do PEI",
+                question: "Segundo as formações de Jorge Guzo sobre as Premissas do PEI, qual é o papel central que sustenta o modelo de Ensino Integral?",
+                options: [
+                    { text: "Aulas teóricas estendidas sem foco no estudante.", correct: false, explanation: "Incorreto! O PEI foca no desenvolvimento integral, não apenas em aulas teóricas tradicionais." },
+                    { text: "O Protagonismo Juvenil, colocando o aluno como centro do processo de aprendizagem.", correct: true, explanation: "Exato! Como Jorge Guzo sempre reforça, o aluno é sujeito da sua história e o protagonista principal da escola PEI." },
+                    { text: "Foco exclusivo na aproximação com órgãos burocráticos centrais.", correct: false, explanation: "Incorreto. A burocracia apoia, mas o coração do PEI é o protagonismo e o desenvolvimento dos jovens." }
+                ]
+            },
+            {
+                category: "Pedagogia da Presença",
+                question: "O que caracteriza a 'Pedagogia da Presença' nas escolas do Programa Ensino Integral?",
+                options: [
+                    { text: "Estar fisicamente na sala de aula apenas cumprindo horário.", correct: false, explanation: "Incorreto. A Pedagogia da Presença vai muito além da presença física." },
+                    { text: "A escuta ativa, o acolhimento genuíno e o acompanhamento próximo ao desenvolvimento do aluno.", correct: true, explanation: "Perfeito! É a capacidade de estar presente para o aluno em suas dimensões cognitiva, socioemocional e pessoal." },
+                    { text: "Deixar os alunos totalmente livres sem intervenção pedagógica.", correct: false, explanation: "Incorreto. Pedagogia da presença exige intencionalidade pedagógica e orientação ativa." }
+                ]
+            },
+            {
+                category: "Guia de Aprendizagem",
+                question: "Qual é o principal objetivo do Guia de Aprendizagem apresentado nas orientações de gestão pedagógica do PEI?",
+                options: [
+                    { text: "Ser apenas um documento de arquivo para a supervisão.", correct: false, explanation: "Incorreto. O Guia é um instrumento vivo para estudantes, professores e famílias." },
+                    { text: "Garantir transparência curricular, integrando conteúdos, habilidades, valores e o Plano de Ação aos alunos.", correct: true, explanation: "Correto! O Guia é o mapa de navegação pedagógica do trimestre ou semestre, essencial para o alinhamento com a turma." },
+                    { text: "Substituir o planejamento do professor por apostilas padronizadas.", correct: false, explanation: "Incorreto. O Guia reflete o planejamento autônomo e intencional do docente alinhado ao currículo paulista." }
+                ]
+            },
+            {
+                category: "Tutoria no PEI",
+                question: "No contexto da Tutoria escolar no PEI, qual deve ser a postura ideal do professor tutor em relação ao seu tutorado?",
+                options: [
+                    { text: "Atuar como um conselheiro focado exclusivamente na disciplina escolar em que ele tem nota baixa.", correct: false, explanation: "Incorreto. A tutoria abrange o Projeto de Vida integral do aluno, não apenas uma matéria." },
+                    { text: "Orientar, inspirar e apoiar o aluno na construção e realização do seu Projeto de Vida.", correct: true, explanation: "Excelente! O tutor auxilia o aluno a refletir sobre suas escolhas, potencialidades e metas para o futuro." },
+                    { text: "Tomar todas as decisões importantes pelo estudante para evitar erros.", correct: false, explanation: "Incorreto. O objetivo é desenvolver a autonomia e o protagonismo do jovem." }
+                ]
+            },
+            {
+                category: "Gestão Escolar e Liderança",
+                question: "Como um Diretor de escola PEI deve liderar sua equipe docente segundo os princípios de excelência em gestão?",
+                options: [
+                    { text: "Por meio do comando rígido e centralizador de todas as decisões.", correct: false, explanation: "Incorreto. O PEI exige gestão participativa e colaborativa." },
+                    { text: "Sendo um líder formador, que pratica a escuta ativa, valoriza o colegiado e apoia a formação continuada in loco.", correct: true, explanation: "Perfeito! O diretor PEI é um líder articulador que fomenta a corresponsabilidade e o desenvolvimento profissional contínuo." },
+                    { text: "Delegando toda a responsabilidade pedagógica apenas ao Professor Coordenador Geral.", correct: false, explanation: "Incorreto. O diretor compartilha a liderança pedagógica de forma integrada com toda a equipe gestora." }
+                ]
+            },
+            {
+                category: "Avaliação Formativa e Resultados",
+                question: "Ao analisar os resultados e indicadores de uma escola PEI (como IDESP, frequência e engajamento), qual deve ser a atitude da gestão?",
+                options: [
+                    { text: "Culpar fatores externos pela queda de desempenho e manter as mesmas práticas.", correct: false, explanation: "Incorreto. O gestor PEI assume a corresponsabilidade e busca soluções inovadoras." },
+                    { text: "Utilizar os dados como instrumento de diagnóstico para planejar ações corretivas e formativas focadas na melhoria contínua.", correct: true, explanation: "Sensacional! Indicadores no PEI servem para direcionar planos de ação assertivos e elevar o patamar educacional." },
+                    { text: "Ignorar os dados quantitativos e focar apenas na intuição.", correct: false, explanation: "Incorreto. A gestão de excelência baseia-se em evidências e planejamento estratégico." }
+                ]
+            }
+        ];
+
+        // Select Avatar
+        function selectAvatar(emoji) {
+            gameState.avatar = emoji;
+            const buttons = document.querySelectorAll('.avatar-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('border-indigo-500', 'bg-indigo-600/25');
+                btn.classList.add('border-slate-700', 'bg-slate-900/50');
+            });
+            event.currentTarget.classList.remove('border-slate-700', 'bg-slate-900/50');
+            event.currentTarget.classList.add('border-indigo-500', 'bg-indigo-600/25');
+        }
+
+        // Start Game
+        function startGame() {
+            const nameInput = document.getElementById('input-name').value.trim();
+            const schoolInput = document.getElementById('input-school').value.trim();
+
+            if (!nameInput || !schoolInput) {
+                showNotification("Por favor, preencha o nome do(a) diretor(a) e da escola.");
+                return;
+            }
+
+            gameState.directorName = nameInput;
+            gameState.schoolName = schoolInput;
+
+            // Update UI Header Stats
+            document.getElementById('header-stats').style.display = 'flex';
+            document.getElementById('stat-director-display').innerText = gameState.directorName;
+            document.getElementById('stat-avatar-badge').innerText = gameState.avatar;
+
+            // Switch screens
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-game').classList.remove('hidden');
+
+            loadQuestion();
+        }
+
+        // Load Question
+        function loadQuestion() {
+            const q = questions[gameState.currentQuestionIndex];
+            document.getElementById('question-counter').innerText = `Questão ${gameState.currentQuestionIndex + 1} de ${questions.length}`;
+            document.getElementById('question-category').innerText = q.category;
+            document.getElementById('question-text').innerText = q.question;
+
+            // Update profile card in game view
+            document.getElementById('game-avatar-box').innerText = gameState.avatar;
+            document.getElementById('game-director-name').innerText = gameState.directorName;
+            document.getElementById('game-school-name').innerText = gameState.schoolName;
+
+            updateXPUI();
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl bg-slate-900/60 border border-slate-700/80 hover:border-indigo-500 hover:bg-indigo-900/20 text-slate-200 text-sm sm:text-base font-medium transition-all flex items-center justify-between group shadow-sm";
+                btn.innerHTML = `<span><strong class="text-indigo-400 mr-2">${String.fromCharCode(65 + idx)}.</strong> ${opt.text}</span> <i class="fa-solid fa-chevron-right text-xs text-slate-500 group-hover:text-indigo-400 transition-colors"></i>`;
+                btn.onclick = () => selectOption(opt.correct, opt.explanation);
+                container.appendChild(btn);
+            });
+        }
+
+        // Select Option Logic
+        let currentExplanation = "";
+        let isAnswerCorrect = false;
+
+        function selectOption(correct, explanation) {
+            isAnswerCorrect = correct;
+            currentExplanation = explanation;
+
+            const modal = document.getElementById('modal-feedback');
+            const iconBox = document.getElementById('feedback-icon');
+            const titleBox = document.getElementById('feedback-title');
+            const descBox = document.getElementById('feedback-desc');
+
+            if (correct) {
+                gameState.score += 1;
+                gameState.xp += 25;
+                checkLevelUp();
+
+                iconBox.className = "w-16 h-16 rounded-full mx-auto flex items-center justify-center text-3xl shadow-md bg-emerald-500/20 text-emerald-400 border-2 border-emerald-400";
+                iconBox.innerHTML = '<i class="fa-solid fa-check"></i>';
+                titleBox.innerText = "Resposta Certeira! 🎉";
+                titleBox.className = "text-xl font-bold text-emerald-400";
+            } else {
+                iconBox.className = "w-16 h-16 rounded-full mx-auto flex items-center justify-center text-3xl shadow-md bg-amber-500/20 text-amber-400 border-2 border-amber-400";
+                iconBox.innerHTML = '<i class="fa-solid fa-lightbulb"></i>';
+                titleBox.innerText = "Quase lá! Vamos refletir?";
+                titleBox.className = "text-xl font-bold text-amber-400";
+            }
+
+            descBox.innerText = explanation;
+            modal.classList.remove('hidden');
+        }
+
+        // Check level progression
+        function checkLevelUp() {
+            for (let i = levels.length - 1; i >= 0; i--) {
+                if (gameState.xp >= levels[i].xpRequired) {
+                    gameState.level = levels[i].level;
+                    break;
+                }
+            }
+        }
+
+        // Update XP UI elements
+        function updateXPUI() {
+            const currentLevelObj = levels.find(l => l.level === gameState.level) || levels[0];
+            const nextLevelObj = levels.find(l => l.level === gameState.level + 1) || currentLevelObj;
+            
+            const xpMax = nextLevelObj.xpRequired > currentLevelObj.xpRequired ? nextLevelObj.xpRequired : 100;
+            const xpPercent = Math.min(Math.floor((gameState.xp / xpMax) * 100), 100);
+
+            document.getElementById('game-level-badge').innerText = `Nível ${currentLevelObj.level}`;
+            document.getElementById('game-title-badge').innerText = currentLevelObj.name;
+            document.getElementById('stat-level-name').innerText = `Nível ${currentLevelObj.level} - ${currentLevelObj.name}`;
+            document.getElementById('xp-text').innerText = `${gameState.xp} XP`;
+            document.getElementById('xp-bar').style.width = `${xpPercent}%`;
+        }
+
+        // Next step after feedback modal
+        function nextStep() {
+            document.getElementById('modal-feedback').classList.add('hidden');
+            gameState.currentQuestionIndex++;
+
+            if (gameState.currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showVictoryScreen();
+            }
+        }
+
+        // Show Victory Screen
+        function showVictoryScreen() {
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-victory').classList.remove('hidden');
+
+            document.getElementById('cert-name').innerText = gameState.directorName;
+            document.getElementById('cert-school').innerText = gameState.schoolName;
+            document.getElementById('final-score-text').innerText = `${gameState.score} / ${questions.length} Acertos (${gameState.xp} XP)`;
+        }
+
+        // Restart Game
+        function restartGame() {
+            gameState.score = 0;
+            gameState.xp = 0;
+            gameState.level = 1;
+            gameState.currentQuestionIndex = 0;
+
+            document.getElementById('screen-victory').classList.add('hidden');
+            document.getElementById('screen-welcome').classList.remove('hidden');
+            document.getElementById('header-stats').style.display = 'none';
+        }
+
+        // Custom notification fallback instead of alert()
+        function showNotification(msg) {
+            // Create a stylish floating toast
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-rose-600 text-white px-6 py-3 rounded-xl shadow-xl z-50 text-sm font-semibold flex items-center gap-2 animate-bounce-short";
+            toast.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> <span>${msg}</span>`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+    </script>
+</body>
+</html>
